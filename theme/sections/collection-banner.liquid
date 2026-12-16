@@ -78,7 +78,8 @@
           <button type="button" class="icon-button" data-category-step="-1" aria-label="{{ 'collection.previous_categories' | t }}" hidden>{% render 'icon', name: 'arrow-left', size: 18 %}</button>
           <ul role="list">
             <li>
-              <a class="collection-banner__pill" href="{{ routes.all_products_collection_url }}" {% if collection.handle == 'all' %}aria-current="page"{% endif %}><span>{{ 'collection.view_all' | t }}</span></a>
+              {%- assign view_all = section.settings.view_all_collection -%}
+              <a class="collection-banner__pill" href="{{ view_all.url | default: routes.all_products_collection_url }}" {% if collection.handle == 'all' or collection.handle == view_all.handle %}aria-current="page"{% endif %}><span>{{ 'collection.view_all' | t }}</span></a>
             </li>
             {%- for item in section.settings.nav_collections -%}
               <li>
@@ -783,6 +784,12 @@
       "label": "Collections in the navigation",
       "limit": 20,
       "info": "Used with Chosen collections. Shown in this order, after View all."
+    },
+    {
+      "type": "collection",
+      "id": "view_all_collection",
+      "label": "View all collection",
+      "info": "Used with Chosen collections. Empty uses every product."
     }
   ],
   "presets": [
