@@ -35,6 +35,7 @@
         "show_count": true,
         "navigation": "list",
         "title_animation": "none",
+        "view_all_collection": "all-products",
         "nav_collections": [
           "nine-to-five-winter-26",
           "timeless-basics-26",
